@@ -14,22 +14,22 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitLabMergeRequestFiltersHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPENED",
-    "assignee": {
-      "type": "org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue",
-      "username": "hamza26mohamud",
-      "fullname": "Hamza Mohamoud"
+  <component name="GitLabMergeRequestFiltersHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPENED&quot;,
+    &quot;assignee&quot;: {
+      &quot;type&quot;: &quot;org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue&quot;,
+      &quot;username&quot;: &quot;hamza26mohamud&quot;,
+      &quot;fullname&quot;: &quot;Hamza Mohamoud&quot;
     }
   }
-}]]></component>
-  <component name="GitLabMergeRequestsSettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "first": "git@gitlab.com:hamza26mohamud/portfolio.git",
-    "second": "888b318d-2bb9-4cb7-8a20-fac2557168f8"
+}</component>
+  <component name="GitLabMergeRequestsSettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;first&quot;: &quot;git@gitlab.com:hamza26mohamud/portfolio.git&quot;,
+    &quot;second&quot;: &quot;888b318d-2bb9-4cb7-8a20-fac2557168f8&quot;
   }
-}]]></component>
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2
 }</component>
@@ -69,7 +69,8 @@
       <option name="presentableId" value="Default" />
       <updated>1770036442542</updated>
       <workItem from="1770036443686" duration="2472000" />
-      <workItem from="1770038932335" duration="2180000" />
+      <workItem from="1770038932335" duration="3262000" />
+      <workItem from="1770124094391" duration="1473000" />
     </task>
     <servers />
   </component>

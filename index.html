@@ -14,7 +14,7 @@
     <style>
         /* --- THEME VARIABLES --- */
         :root {
-            /* DEFAULT (DARK MODE / HOME KIT) */
+            /* DEFAULT (DARK MODE) */
             --primary: #ff0022;       /* Aggressive Red */
             --bg-main: #080808;       /* Deep Black */
             --panel-bg: #121212;      /* Off-Black Panels */
@@ -28,13 +28,13 @@
 
         /* LIGHT MODE (AWAY KIT) */
         body.light-mode {
-            --bg-main: #f4f4f4;       /* Clean White/Grey */
-            --panel-bg: #ffffff;      /* Pure White Panels */
-            --text-main: #111111;     /* Black Text */
-            --text-muted: #555555;    /* Dark Grey Text */
-            --border: #e0e0e0;        /* Light Borders */
+            --bg-main: #f4f4f4;
+            --panel-bg: #ffffff;
+            --text-main: #111111;
+            --text-muted: #555555;
+            --border: #e0e0e0;
             --card-glow: rgba(255, 0, 34, 0.2);
-            --scanline-opacity: 0.05; /* Faint scanlines */
+            --scanline-opacity: 0.05;
             --bg-gradient: radial-gradient(circle at 50% 50%, #ffffff 0%, #e0e0e0 100%);
         }
 
@@ -76,7 +76,7 @@
         /* --- NAVIGATION --- */
         nav {
             display: flex; justify-content: space-between; align-items: center; padding: 20px 5%;
-            background: rgba(var(--panel-bg), 0.95); /* Semi transparent */
+            background: rgba(var(--panel-bg), 0.95);
             border-bottom: 2px solid var(--primary);
             position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(5px);
             transition: background 0.3s;
@@ -88,7 +88,6 @@
         .nav-stats { font-weight: 700; color: var(--text-muted); display: flex; gap: 20px; align-items: center; }
         .balance { color: var(--primary); display: flex; align-items: center; gap: 5px; }
 
-        /* THEME TOGGLE BUTTON */
         .theme-btn {
             background: none; border: 1px solid var(--border); color: var(--text-main);
             padding: 8px 12px; border-radius: 5px; cursor: pointer; font-size: 1.1rem;
@@ -111,7 +110,6 @@
             transition: transform 0.1s, background 0.3s; transform-style: preserve-3d; cursor: pointer;
             overflow: hidden;
         }
-        /* Hologram effect (subtle in light mode) */
         .player-card::before {
             content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
             background: linear-gradient(125deg, transparent 0%, rgba(255,255,255,0.1) 40%, transparent 60%);
@@ -122,7 +120,6 @@
         .rating { font-family: 'Oswald'; font-size: 3.5rem; line-height: 1; text-shadow: 2px 2px 0px var(--primary); }
         .position { font-size: 1.2rem; font-weight: 700; color: var(--primary); text-align: center; }
 
-        /* IMAGE STYLING */
         .player-art {
             height: 210px; width: 100%; margin-top: 10px;
             display: flex; align-items: center; justify-content: center;
@@ -157,8 +154,6 @@
             background: var(--panel-bg); border: 1px solid var(--border); padding: 30px;
             border-radius: 8px; line-height: 1.6; color: var(--text-muted); transition: 0.3s;
         }
-
-        /* Stronger text in light mode for readability */
         body.light-mode .scout-report strong { color: #000; }
 
         .attributes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
@@ -172,15 +167,58 @@
         .skill-tag:hover, .skill-tag.highlight { border-color: var(--primary); color: var(--primary); }
         .skill-tag.highlight { background: rgba(255, 0, 34, 0.1); }
 
+        /* --- PROJECTS & MODAL --- */
         .project-card {
             background: linear-gradient(to right, var(--panel-bg), var(--bg-main));
             border: 1px solid var(--border);
             border-left: 4px solid var(--primary); padding: 25px; margin-bottom: 20px; transition: 0.3s;
+            cursor: pointer; position: relative;
         }
         .project-card:hover { transform: translateX(5px); border-color: var(--primary); }
+        .project-card::after {
+            content: 'CLICK FOR FULL REPORT ➔';
+            position: absolute; top: 20px; right: 20px;
+            font-size: 0.7rem; font-weight: 700; color: var(--primary); opacity: 0; transition: 0.3s;
+        }
+        .project-card:hover::after { opacity: 1; }
+
         .project-name { font-family: 'Oswald'; font-size: 1.5rem; }
         .project-role { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; display: block; margin-bottom: 10px; }
 
+        /* MODAL STYLES */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 2000;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: 0.3s; backdrop-filter: blur(5px);
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+        .modal-content {
+            background: var(--panel-bg); border: 2px solid var(--primary);
+            width: 90%; max-width: 800px; max-height: 85vh;
+            border-radius: 10px; padding: 30px;
+            transform: scale(0.9); transition: 0.3s;
+            overflow-y: auto; color: var(--text-main);
+            box-shadow: 0 0 30px rgba(255, 0, 34, 0.3);
+        }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        .modal-title { font-family: 'Oswald'; font-size: 2rem; text-transform: uppercase; color: var(--text-main); }
+        .close-modal { background: none; border: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; transition: 0.2s; }
+        .close-modal:hover { color: var(--primary); }
+
+        /* Markdown Styles inside Modal */
+        .modal-body h3 { color: var(--primary); margin-top: 25px; margin-bottom: 10px; font-family: 'Oswald'; text-transform: uppercase; font-size: 1.3rem; }
+        .modal-body p { margin-bottom: 10px; line-height: 1.6; color: var(--text-muted); }
+        .modal-body ul { margin-left: 20px; margin-bottom: 15px; color: var(--text-muted); }
+        .modal-body li { margin-bottom: 8px; line-height: 1.5; }
+        .modal-body code { background: rgba(255,255,255,0.1); padding: 2px 5px; border-radius: 3px; font-family: monospace; color: var(--primary); }
+        .modal-body pre { background: #000; padding: 15px; border-radius: 5px; overflow-x: auto; border: 1px solid var(--border); margin: 15px 0; }
+        .modal-body pre code { background: transparent; color: #ccc; padding: 0; }
+
+        /* --- TIMELINE & FOOTER --- */
         .timeline-box { position: relative; padding-left: 30px; margin-bottom: 40px; border-left: 2px solid var(--border); }
         .timeline-box::before {
             content: ''; position: absolute; left: -6px; top: 0; width: 10px; height: 10px;
@@ -216,15 +254,12 @@
 
 <nav>
     <div class="logo">HAMZA<span>26</span></div>
-
     <div class="nav-right">
         <div class="nav-stats">
             <span style="display:none; @media(min-width:600px){display:inline;}">WTC_ ACADEMY</span>
             <div class="balance"><i class="fas fa-bolt"></i> 99 OVR</div>
         </div>
-        <button class="theme-btn" id="theme-toggle" title="Toggle Light/Dark Mode">
-            <i class="fas fa-moon"></i>
-        </button>
+        <button class="theme-btn" id="theme-toggle" title="Toggle Light/Dark Mode"><i class="fas fa-moon"></i></button>
     </div>
 </nav>
 
@@ -298,41 +333,47 @@
 
 <section class="container">
     <div class="section-header"><div class="section-subtitle">Portfolio</div><div class="section-title">Match Highlights</div></div>
-    <div class="project-card">
+
+    <div class="project-card" data-id="athena">
         <div style="display:flex; justify-content:space-between;"><div class="project-name">Athena Quant Terminal</div><i class="fas fa-star" style="color:gold;"></i></div>
         <span class="project-role">Full Stack Engineer | 2025</span>
         <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.95rem;">A web-based algorithmic trading platform. Integrated <strong>Google Gemini (GenAI)</strong> for automated strategy building. Implemented MT5 Bridge connectivity for real-money execution via WebSockets.</p>
         <span class="skill-tag">React</span><span class="skill-tag">TypeScript</span><span class="skill-tag">Python</span><span class="skill-tag">Gemini AI</span>
     </div>
-    <div class="project-card">
-        <div class="project-name">Interactive Web App</div>
-        <span class="project-role">Frontend Developer</span>
-        <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.95rem;">Responsive UI with real-time data handling using Firebase. Features secure user authentication and cloud storage.</p>
-        <span class="skill-tag">JavaScript</span><span class="skill-tag">Firebase</span><span class="skill-tag">HTML</span>
+
+    <div class="project-card" data-id="tjr">
+        <div class="project-name">TJR Trading Bot</div>
+        <span class="project-role">Python Developer (SMC Strategy)</span>
+        <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.95rem;">Python-based trading simulation implementing Smart Money Concepts (SMC). Detects "Liquidity Sweeps" and "Break of Structure" patterns on mock data.</p>
+        <span class="skill-tag">Python</span><span class="skill-tag">Pandas</span><span class="skill-tag">NumPy</span>
     </div>
 </section>
 
 <section class="container">
     <div class="section-header"><div class="section-subtitle">History</div><div class="section-title">Career Mode</div></div>
+
     <div class="timeline-box">
         <h3 style="font-size: 1.3rem;">N6 Software Engineering <span class="edu-badge">ACADEMY</span></h3>
         <div style="color: var(--primary); font-weight: 700;">WeThinkCode_ | Expected 2026</div>
         <p style="color: var(--text-muted); margin-top: 5px; font-size: 0.9rem;">Rigorous, project-based curriculum. Focused on Algorithms, Data Structures, and Design Patterns.<br><em>Certification: Generative AI Coursework (2025).</em></p>
     </div>
-    <div class="timeline-box">
-        <h3 style="font-size: 1.3rem;">Matric <span class="edu-badge">ACADEMY</span></h3>
-        <div style="color: var(--primary); font-weight: 700;">Gerrit Du Plessis Secondary | Class of 2023</div>
-        <p style="color: var(--text-muted); margin-top: 5px; font-size: 0.9rem;">Successfully completed National Senior Certificate (NSC).</p>
-    </div>
+
     <div class="timeline-box">
         <h3 style="font-size: 1.3rem;">Sales Assistant</h3>
         <div style="color: var(--primary); font-weight: 700;">Sleeping Beauty Traders | 2020 - 2026</div>
         <p style="color: var(--text-muted); margin-top: 5px; font-size: 0.9rem;"><strong>Club Legend:</strong> 5-year tenure. Managed inventory systems with 100% accuracy.</p>
     </div>
+
     <div class="timeline-box">
         <h3 style="font-size: 1.3rem;">Sales Assistant (Loan)</h3>
         <div style="color: var(--primary); font-weight: 700;">Stilbaai Bakery | Dec 2025 - Jan 2026</div>
         <p style="color: var(--text-muted); margin-top: 5px; font-size: 0.9rem;">Managed high-pressure holiday season sales.</p>
+    </div>
+
+    <div class="timeline-box">
+        <h3 style="font-size: 1.3rem;">Matric <span class="edu-badge">ACADEMY</span></h3>
+        <div style="color: var(--primary); font-weight: 700;">Gerrit Du Plessis Secondary | Class of 2023</div>
+        <p style="color: var(--text-muted); margin-top: 5px; font-size: 0.9rem;">Successfully completed National Senior Certificate (NSC).</p>
     </div>
 </section>
 
@@ -346,13 +387,25 @@
     <p style="font-size: 0.8rem; color: #555; margin-top: 10px;">&copy; 2026 ULTIMATE PORTFOLIO EDITION</p>
 </footer>
 
+<div class="modal-overlay" id="project-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="modal-title" id="modal-title">Project Title</div>
+            <button class="close-modal" id="close-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="modal-body">
+        </div>
+    </div>
+</div>
+
 <script>
+    // --- 1. LOADING SCREEN ---
     window.addEventListener('load', () => {
         const loader = document.getElementById('loader');
         setTimeout(() => { loader.style.opacity = '0'; setTimeout(() => { loader.style.display = 'none'; }, 500); }, 1000);
     });
 
-    // 3D Card Tilt
+    // --- 2. 3D CARD TILT ---
     const card = document.querySelector('.player-card');
     const container = document.querySelector('.card-container');
     container.addEventListener('mousemove', (e) => {
@@ -363,22 +416,123 @@
     container.addEventListener('mouseleave', (e) => { card.style.transform = `rotateY(0deg) rotateX(0deg)`; card.style.transition = 'transform 0.5s ease, background 0.3s'; });
     container.addEventListener('mouseenter', (e) => { card.style.transition = 'background 0.3s'; });
 
-    // Theme Toggle Logic
+    // --- 3. THEME TOGGLE ---
     const themeBtn = document.getElementById('theme-toggle');
     const icon = themeBtn.querySelector('i');
-
     themeBtn.addEventListener('click', () => {
         document.body.classList.toggle('light-mode');
-
-        // Swap Icon
         if (document.body.classList.contains('light-mode')) {
-            icon.classList.remove('fa-moon');
-            icon.classList.add('fa-sun');
+            icon.classList.remove('fa-moon'); icon.classList.add('fa-sun');
         } else {
-            icon.classList.remove('fa-sun');
-            icon.classList.add('fa-moon');
+            icon.classList.remove('fa-sun'); icon.classList.add('fa-moon');
         }
     });
+
+    // --- 4. MODAL CONTENT DATA ---
+    const projectData = {
+        athena: {
+            title: "Athena Quant Terminal",
+            content: `
+                    <p><strong>Role:</strong> Full Stack Engineer | <strong>Stack:</strong> React, TypeScript, Python, Gemini AI</p>
+                    <hr style="border:1px solid #333; margin:15px 0;">
+
+                    <h3>Project Overview</h3>
+                    <p>The Athena Quant Terminal is a sophisticated, web-based algorithmic trading platform designed to empower users with advanced tools for strategy generation, backtesting, and real-money execution. Leveraging modern web technologies and artificial intelligence, Athena aims to provide a seamless and intuitive experience for both novice and experienced quantitative traders.</p>
+
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li><strong>Dashboard:</strong> A comprehensive overview of trading activities, including master portfolio performance charts and active bot status.</li>
+                        <li><strong>Market Leaderboard:</strong> Discover and clone top-performing algorithmic trading strategies from a global leaderboard.</li>
+                        <li><strong>Bot Management:</strong> Configure, monitor, and deploy custom and cloned trading bots with detailed metrics.</li>
+                        <li><strong>AI-Powered Strategy Generation:</strong> Utilize Gemini (Google GenAI) to assist in generating and refining trading strategies.</li>
+                        <li><strong>Audio-Narrated Tutorials:</strong> Access documentation with AI-powered audio narration for an enhanced learning experience.</li>
+                        <li><strong>Real-time Data Integration:</strong> Connects to market data for live monitoring and execution (via MT5Bridge).</li>
+                    </ul>
+
+                    <h3>Technologies Used</h3>
+                    <ul>
+                        <li><strong>Frontend:</strong> React, TypeScript, Tailwind CSS, Recharts</li>
+                        <li><strong>AI/ML:</strong> Google GenAI (Gemini) for strategy generation and TTS.</li>
+                        <li><strong>Bundling:</strong> ESM.sh for browser-based module loading.</li>
+                        <li><strong>Backend/Utils:</strong> Python (server.py) for static serving.</li>
+                    </ul>
+
+                    <h3>Project Structure</h3>
+                    <ul>
+                        <li><code>index.tsx</code> / <code>App.tsx</code>: Main application container.</li>
+                        <li><code>src/components</code>: Reusable UI components (Dashboard, AIBuilder, MT5Bridge).</li>
+                        <li><code>src/services</code>: Logic for external communication.</li>
+                        <li><code>server.py</code>: Custom Python server script.</li>
+                    </ul>
+
+                    <h3>Setup & Installation</h3>
+                    <p>1. Clone the repository:</p>
+                    <pre><code>git clone [repository-url]
+cd Athena</code></pre>
+
+                    <p>2. Configure API Key (in index.html):</p>
+                    <pre><code>window.process = { env: { API_KEY: "YOUR_GEMINI_API_KEY" } };</code></pre>
+
+                    <p>3. Run the Server:</p>
+                    <pre><code>python server.py</code></pre>
+                `
+        },
+        tjr: {
+            title: "TJR Trading Bot (SMC)",
+            content: `
+                    <p><strong>Role:</strong> Python Developer | <strong>Stack:</strong> Python, Pandas, NumPy</p>
+                    <hr style="border:1px solid #333; margin:15px 0;">
+                    <p>This project is a Python-based trading bot simulation that implements a strategy based on <strong>Smart Money Concepts (SMC)</strong>. The core logic identifies trading opportunities using the "Liquidity Sweep" and "Break of Structure" (BOS) patterns.</p>
+
+                    <h3>How it Works</h3>
+                    <p>The bot's logic follows a specific sequence for LONG entries:</p>
+                    <ol style="margin-left:20px; color:#bbb; margin-bottom:15px;">
+                        <li><strong>Liquidity Sweep (LS):</strong> The price sweeps a recent low, taking out liquidity, but closes above that low.</li>
+                        <li><strong>Break of Structure (BOS):</strong> Following the sweep, price breaks above the swing high established before the sweep.</li>
+                    </ol>
+
+                    <h3>Technical Implementation</h3>
+                    <ul>
+                        <li><strong>Simulation:</strong> Runs on historical mock data to demonstrate pattern detection logic without financial risk.</li>
+                        <li><strong>Risk Management:</strong> Includes position sizing calculations based on predefined risk percentages.</li>
+                    </ul>
+
+                    <h3>Code Snippet (Usage)</h3>
+                    <pre><code># Clone the repo
+git clone https://gitlab.com/hamza26mohamud/tjr-trading-bot.git
+
+# Run the simulation
+python TJR.py</code></pre>
+
+                    <p><em>Disclaimer: This is an educational simulation and not intended for live financial trading.</em></p>
+                `
+        }
+    };
+
+    // --- 5. MODAL LOGIC ---
+    const modal = document.getElementById('project-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const closeBtn = document.getElementById('close-modal');
+    const cards = document.querySelectorAll('.project-card');
+
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            const id = card.getAttribute('data-id');
+            const data = projectData[id];
+            if(data) {
+                modalTitle.innerText = data.title;
+                modalBody.innerHTML = data.content;
+                modal.classList.add('active');
+            }
+        });
+    });
+
+    closeBtn.addEventListener('click', () => { modal.classList.remove('active'); });
+    modal.addEventListener('click', (e) => {
+        if(e.target === modal) modal.classList.remove('active');
+    });
+
 </script>
 </body>
 </html>
