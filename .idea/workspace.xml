@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="d8351d17-26fc-41f7-b6ab-60267e30426f" name="Changes" comment="pfp changed">
+    <list default="true" id="d8351d17-26fc-41f7-b6ab-60267e30426f" name="Changes" comment="icon theme added">
       <change beforePath="$PROJECT_DIR$/.firebase/hosting..cache" beforeDir="false" afterPath="$PROJECT_DIR$/.firebase/hosting..cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -73,7 +71,7 @@
       <workItem from="1770124094391" duration="1473000" />
       <workItem from="1770207001389" duration="51000" />
       <workItem from="1770370933397" duration="1463000" />
-      <workItem from="1770985702970" duration="1307000" />
+      <workItem from="1770985702970" duration="1823000" />
     </task>
     <task id="LOCAL-00001" summary="pfp changed">
       <option name="closed" value="true" />
@@ -83,7 +81,15 @@
       <option name="project" value="LOCAL" />
       <updated>1770380841995</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="icon theme added">
+      <option name="closed" value="true" />
+      <created>1770987051222</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1770987051224</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -91,6 +97,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="pfp changed" />
-    <option name="LAST_COMMIT_MESSAGE" value="pfp changed" />
+    <MESSAGE value="icon theme added" />
+    <option name="LAST_COMMIT_MESSAGE" value="icon theme added" />
   </component>
 </project>

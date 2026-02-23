@@ -398,10 +398,10 @@
     <div class="section-header"><div class="section-subtitle">Portfolio</div><div class="section-title">Match Highlights</div></div>
 
     <div class="project-card" data-id="athena">
-        <div style="display:flex; justify-content:space-between;"><div class="project-name">Athena Quant Terminal</div><i class="fas fa-star" style="color:gold;"></i></div>
-        <span class="project-role">Full Stack Engineer | 2025</span>
-        <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.95rem;">A web-based algorithmic trading platform. Integrated <strong>Google Gemini (GenAI)</strong> for automated strategy building. Implemented MT5 Bridge connectivity for real-money execution via WebSockets.</p>
-        <span class="skill-tag">React</span><span class="skill-tag">TypeScript</span><span class="skill-tag">Python</span><span class="skill-tag">Gemini AI</span>
+        <div style="display:flex; justify-content:space-between;"><div class="project-name">Athena: Wisdom &amp; Strategy Core</div><i class="fas fa-star" style="color:gold;"></i></div>
+        <span class="project-role">AI Market Analysis Terminal | 2026</span>
+        <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.95rem;">A high-performance FX/metals intelligence terminal with an Olympian aesthetic. Delivers live charting, sentiment intelligence, asset signals, news impact tagging, and AI-style market "prophecies."</p>
+        <span class="skill-tag">React 18 (CDN)</span><span class="skill-tag">Python Proxy</span><span class="skill-tag">Alpha Vantage</span><span class="skill-tag">Tailwind CSS</span>
     </div>
 
     <div class="project-card" data-id="tjr">
@@ -517,50 +517,53 @@
     // --- 4. MODAL CONTENT DATA ---
     const projectData = {
         athena: {
-            title: "Athena Quant Terminal",
+            title: "Athena: Wisdom & Strategy Core",
             content: `
-                    <p><strong>Role:</strong> Full Stack Engineer | <strong>Stack:</strong> React, TypeScript, Python, Gemini AI</p>
+                    <p><strong>"Knowledge is Power"</strong></p>
+                    <p><strong>Role:</strong> Full Stack Engineer | <strong>Type:</strong> High-Performance AI Market Analysis Terminal</p>
                     <hr style="border:1px solid var(--border); margin:15px 0;">
 
                     <h3>Project Overview</h3>
-                    <p>The Athena Quant Terminal is a sophisticated, web-based algorithmic trading platform designed to empower users with advanced tools for strategy generation, backtesting, and real-money execution. Leveraging modern web technologies and artificial intelligence, Athena aims to provide a seamless and intuitive experience for both novice and experienced quantitative traders.</p>
+                    <p>Athena combines live FX/metals feeds with a mythological "Olympian" aesthetic to deliver predictive insights, sentiment analysis, and market intelligence in a single terminal-style interface.</p>
 
                     <h3>Key Features</h3>
                     <ul>
-                        <li><strong>Dashboard:</strong> A comprehensive overview of trading activities, including master portfolio performance charts and active bot status.</li>
-                        <li><strong>Market Leaderboard:</strong> Discover and clone top-performing algorithmic trading strategies from a global leaderboard.</li>
-                        <li><strong>Bot Management:</strong> Configure, monitor, and deploy custom and cloned trading bots with detailed metrics.</li>
-                        <li><strong>AI-Powered Strategy Generation:</strong> Utilize Gemini (Google GenAI) to assist in generating and refining trading strategies.</li>
-                        <li><strong>Audio-Narrated Tutorials:</strong> Access documentation with AI-powered audio narration for an enhanced learning experience.</li>
-                        <li><strong>Real-time Data Integration:</strong> Connects to market data for live monitoring and execution (via MT5Bridge).</li>
+                        <li><strong>Olympus View (Live Intelligence):</strong> Real-time FX/metals charting via Alpha Vantage through a local Python proxy, dynamic sentiment gauges (Global Sentiment + Market Mood), and live asset cards (BTC, ETH, SOL) with confidence scores and LONG/SHORT signals.</li>
+                        <li><strong>Oracle's Vision (Deep Market Intel):</strong> Interactive global scanner for Forex and Metals with deep dives into Liquidity Walls, Whale Moves, and Conviction Scores.</li>
+                        <li><strong>Hermes' Network (News Stream):</strong> Live sentiment-tagged feed of market-moving news in a themed "Scrolls of Hermes" interface.</li>
+                        <li><strong>Consult The Oracle (AI Simulation):</strong> Prompt-driven analysis that returns stylized, data-backed "prophecies" such as pattern and liquidity calls.</li>
                     </ul>
 
-                    <h3>Technologies Used</h3>
+                    <h3>Quick Start</h3>
+                    <p>No Node.js, NPM, or build server required.</p>
+                    <p>1. Run the local proxy server:</p>
+                    <pre><code>python3 server.py</code></pre>
+                    <p>2. Open the app:</p>
+                    <pre><code>http://localhost:63342/index.html</code></pre>
+                    <p>3. API routing:</p>
+                    <p>Alpha Vantage requests are proxied through <code>/api/alpha</code> to keep API keys server-side and reduce browser throttling.</p>
+
+                    <h3>Technology Stack</h3>
                     <ul>
-                        <li><strong>Frontend:</strong> React, TypeScript, Tailwind CSS, Recharts</li>
-                        <li><strong>AI/ML:</strong> Google GenAI (Gemini) for strategy generation and TTS.</li>
-                        <li><strong>Bundling:</strong> ESM.sh for browser-based module loading.</li>
-                        <li><strong>Backend/Utils:</strong> Python (server.py) for static serving.</li>
+                        <li><strong>Core:</strong> React 18 (CDN)</li>
+                        <li><strong>Transpiler:</strong> Babel Standalone (in-browser JSX)</li>
+                        <li><strong>Styling:</strong> Tailwind CSS (CDN)</li>
+                        <li><strong>Data Feed:</strong> Alpha Vantage via local Python proxy</li>
+                        <li><strong>Fonts:</strong> Cinzel (headers), Inter (UI), JetBrains Mono (data)</li>
                     </ul>
 
-                    <h3>Project Structure</h3>
+                    <h3>Data Sources & Simulation</h3>
+                    <p>FX and metals data uses live exchange rates and intraday series from Alpha Vantage FX endpoints through the local proxy.</p>
+
+                    <h3>Theme: Olympian Gold</h3>
                     <ul>
-                        <li><code>index.tsx</code> / <code>App.tsx</code>: Main application container.</li>
-                        <li><code>src/components</code>: Reusable UI components (Dashboard, AIBuilder, MT5Bridge).</li>
-                        <li><code>src/services</code>: Logic for external communication.</li>
-                        <li><code>server.py</code>: Custom Python server script.</li>
+                        <li><strong>Primary:</strong> Antique Gold (<code>#D4AF37</code>)</li>
+                        <li><strong>Secondary:</strong> Tyrian Purple (<code>#4B0082</code>)</li>
+                        <li><strong>Background:</strong> Deep Marble Black (<code>#050505</code>) with radial gradients</li>
                     </ul>
 
-                    <h3>Setup & Installation</h3>
-                    <p>1. Clone the repository:</p>
-                    <pre><code>git clone [repository-url]
-cd Athena</code></pre>
-
-                    <p>2. Configure API Key (in index.html):</p>
-                    <pre><code>window.process = { env: { API_KEY: "YOUR_GEMINI_API_KEY" } };</code></pre>
-
-                    <p>3. Run the Server:</p>
-                    <pre><code>python server.py</code></pre>
+                    <h3>Disclaimer</h3>
+                    <p><em>This is a market analysis and visualization prototype. Prophecies, signals, and confidence scores are algorithmic simulations and not financial advice.</em></p>
                 `
         },
         tjr: {
@@ -668,7 +671,7 @@ python TJR.py</code></pre>
             return "Hamza's top stats are in <strong>Python, Java, and C#</strong>. He is also highly rated in SQL, React, and Docker.";
         }
         else if (input.includes('project') || input.includes('portfolio') || input.includes('build')) {
-            return "He recently built the <strong>Athena Quant Terminal</strong> (using Gemini AI & React) and the <strong>TJR Trading Bot</strong> (using Python). Click the cards in the Match Highlights section to see the full reports!";
+            return "He recently built <strong>Athena: Wisdom & Strategy Core</strong> (AI market analysis with live FX/metals intelligence) and the <strong>TJR Trading Bot</strong> (Python simulation). Click the cards in Match Highlights for the full reports.";
         }
         else if (input.includes('contact') || input.includes('hire') || input.includes('email') || input.includes('sign')) {
             return "You can offer him a contract via email at <a href='mailto:hamza26mohamud@gmail.com' style='color:var(--primary); font-weight:bold;'>hamza26mohamud@gmail.com</a> or call his agent at <strong>071 950 0971</strong>.";
