@@ -399,9 +399,9 @@
 
     <div class="project-card" data-id="athena">
         <div style="display:flex; justify-content:space-between;"><div class="project-name">Athena: Wisdom &amp; Strategy Core</div><i class="fas fa-star" style="color:gold;"></i></div>
-        <span class="project-role">AI Market Analysis Terminal | 2026</span>
-        <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.95rem;">A high-performance FX/metals intelligence terminal with an Olympian aesthetic. Delivers live charting, sentiment intelligence, asset signals, news impact tagging, and AI-style market "prophecies."</p>
-        <span class="skill-tag">React 18 (CDN)</span><span class="skill-tag">Python Proxy</span><span class="skill-tag">Alpha Vantage</span><span class="skill-tag">Tailwind CSS</span>
+        <span class="project-role">AI Quant Terminal | 2026</span>
+        <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.95rem;">A high-performance, single-file AI market analysis terminal with an Olympian aesthetic. Combines real-time crypto feeds, technical signals, sentiment intelligence, and Gemini-powered market insights.</p>
+        <span class="skill-tag">React 18 (CDN)</span><span class="skill-tag">Binance WebSocket API</span><span class="skill-tag">Gemini 2.5 Flash</span><span class="skill-tag">Tailwind CSS</span>
     </div>
 
     <div class="project-card" data-id="tjr">
@@ -520,40 +520,38 @@
             title: "Athena: Wisdom & Strategy Core",
             content: `
                     <p><strong>"Knowledge is Power"</strong></p>
-                    <p><strong>Role:</strong> Full Stack Engineer | <strong>Type:</strong> High-Performance AI Market Analysis Terminal</p>
+                    <p><strong>Role:</strong> Full Stack Engineer | <strong>Type:</strong> High-Performance Single-File AI Quant Terminal</p>
                     <hr style="border:1px solid var(--border); margin:15px 0;">
 
                     <h3>Project Overview</h3>
-                    <p>Athena combines live FX/metals feeds with a mythological "Olympian" aesthetic to deliver predictive insights, sentiment analysis, and market intelligence in a single terminal-style interface.</p>
+                    <p>Athena is a high-performance, single-file AI Market Analysis Terminal that combines real-time cryptocurrency data feeds with a mythological Olympian aesthetic to deliver predictive insights, sentiment analysis, and market intelligence.</p>
 
                     <h3>Key Features</h3>
                     <ul>
-                        <li><strong>Olympus View (Live Intelligence):</strong> Real-time FX/metals charting via Alpha Vantage through a local Python proxy, dynamic sentiment gauges (Global Sentiment + Market Mood), and live asset cards (BTC, ETH, SOL) with confidence scores and LONG/SHORT signals.</li>
-                        <li><strong>Oracle's Vision (Deep Market Intel):</strong> Interactive global scanner for Forex and Metals with deep dives into Liquidity Walls, Whale Moves, and Conviction Scores.</li>
-                        <li><strong>Hermes' Network (News Stream):</strong> Live sentiment-tagged feed of market-moving news in a themed "Scrolls of Hermes" interface.</li>
-                        <li><strong>Consult The Oracle (AI Simulation):</strong> Prompt-driven analysis that returns stylized, data-backed "prophecies" such as pattern and liquidity calls.</li>
+                        <li><strong>Olympus View (Live Intelligence):</strong> Live BTC/USD predictive charting powered by the Binance WebSocket API (<code>kline_1m</code>), plus dynamic Global Sentiment and Market Mood gauges.</li>
+                        <li><strong>Oracle's Vision (Deep Market Intel):</strong> Interactive scanner covering cryptocurrencies, indices, and commodities with ATR-based stop loss and take profit levels, MACD, Bollinger Bands, RSI, SMA convergence, Liquidity Walls, Whale Moves, and Conviction Scores.</li>
+                        <li><strong>Hermes' Network (News Stream):</strong> Market-moving news is streamed into a themed "Scrolls of Hermes" feed with positive, negative, and neutral impact tagging.</li>
+                        <li><strong>Consult The Oracle (Generative AI):</strong> Athena sends technical context like MACD, RSI, and trend structure to Gemini 2.5 Flash to produce context-aware market analysis in an Olympian voice.</li>
+                        <li><strong>Settings & API Configuration:</strong> Gemini API keys are stored locally in browser <code>localStorage</code> and never sent to a backend server.</li>
                     </ul>
 
                     <h3>Quick Start</h3>
-                    <p>No Node.js, NPM, or build server required.</p>
-                    <p>1. Run the local proxy server:</p>
-                    <pre><code>python3 server.py</code></pre>
-                    <p>2. Open the app:</p>
-                    <pre><code>http://localhost:63342/index.html</code></pre>
-                    <p>3. API routing:</p>
-                    <p>Alpha Vantage requests are proxied through <code>/api/alpha</code> to keep API keys server-side and reduce browser throttling.</p>
+                    <p>This project uses a zero-dependency architecture, so no Node.js, NPM, or build server is required.</p>
+                    <p>1. Save the project as <code>athena.html</code>.</p>
+                    <p>2. Open it directly in a modern browser such as Chrome, Edge, Firefox, or Brave.</p>
+                    <p>3. Athena connects to the Binance public websocket automatically. Add a Gemini API key in Settings to enable the AI Oracle.</p>
 
                     <h3>Technology Stack</h3>
                     <ul>
                         <li><strong>Core:</strong> React 18 (CDN)</li>
-                        <li><strong>Transpiler:</strong> Babel Standalone (in-browser JSX)</li>
+                        <li><strong>Transpiler:</strong> Babel Standalone (in-browser JSX compilation)</li>
                         <li><strong>Styling:</strong> Tailwind CSS (CDN)</li>
-                        <li><strong>Data Feed:</strong> Alpha Vantage via local Python proxy</li>
+                        <li><strong>Data Feed:</strong> Binance WebSocket API (<code>wss://stream.binance.com</code>)</li>
                         <li><strong>Fonts:</strong> Cinzel (headers), Inter (UI), JetBrains Mono (data)</li>
                     </ul>
 
                     <h3>Data Sources & Simulation</h3>
-                    <p>FX and metals data uses live exchange rates and intraday series from Alpha Vantage FX endpoints through the local proxy.</p>
+                    <p>Crypto assets stream live price, ticker, and chart data directly from Binance. Indices and commodities use an internal market simulator engine with random walk drift for assets like the S&amp;P 500, NASDAQ, Gold, and Oil.</p>
 
                     <h3>Theme: Olympian Gold</h3>
                     <ul>
@@ -563,7 +561,7 @@
                     </ul>
 
                     <h3>Disclaimer</h3>
-                    <p><em>This is a market analysis and visualization prototype. Prophecies, signals, and confidence scores are algorithmic simulations and not financial advice.</em></p>
+                    <p><em>This is a market analysis visualization prototype. While it uses real-world technical indicators and Gemini-generated analysis, its signals and AI confidence outputs are not financial advice.</em></p>
                 `
         },
         tjr: {
@@ -671,7 +669,7 @@ python TJR.py</code></pre>
             return "Hamza's top stats are in <strong>Python, Java, and C#</strong>. He is also highly rated in SQL, React, and Docker.";
         }
         else if (input.includes('project') || input.includes('portfolio') || input.includes('build')) {
-            return "He recently built <strong>Athena: Wisdom & Strategy Core</strong> (AI market analysis with live FX/metals intelligence) and the <strong>TJR Trading Bot</strong> (Python simulation). Click the cards in Match Highlights for the full reports.";
+            return "He recently built <strong>Athena: Wisdom & Strategy Core</strong> (an AI quant terminal with live crypto intelligence and Gemini-powered analysis) and the <strong>TJR Trading Bot</strong> (Python simulation). Click the cards in Match Highlights for the full reports.";
         }
         else if (input.includes('contact') || input.includes('hire') || input.includes('email') || input.includes('sign')) {
             return "You can offer him a contract via email at <a href='mailto:hamza26mohamud@gmail.com' style='color:var(--primary); font-weight:bold;'>hamza26mohamud@gmail.com</a> or call his agent at <strong>071 950 0971</strong>.";
